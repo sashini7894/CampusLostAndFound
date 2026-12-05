@@ -1,56 +1,37 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+    CampusLostAndFound
 
-## Get started
+Mobile Application Development — Practical Tutorial 09 (Cloud Databases in React Native) at the University of Kelaniya
+This app demonstrates moving from local device storage (AsyncStorage / SQLite) to a remote NoSQL cloud database using the Firebase Modular JavaScript Web SDK so updates sync live across devices via Expo Go.
+A cross-platform React Native (Expo) mobile application for posting and tracking lost and found items on campus, backed by Firebase Cloud Firestore with real-time synchronization.
 
-1. Install dependencies
+Key Features
 
-   ```bash
-   npm install
-   ```
+- Real-Time Cloud Sync: Live updates from the 'lost_items' Firestore collection ordered by 'createdAt' (descending) without manual refreshes.
+- Full CRUD Operations ('services/itemService.ts'):
+- Create: Add new 'Lost' or 'Found' notices with 'title', 'location', 'contact', 'status', and a server timestamp ('addDoc', 'serverTimestamp').
+- Read: Real-time feed subscription.
+- Update: Edit item details ('updateItem') or quickly toggle status between 'Lost' and 'Found'.
+- Delete: Permanently remove notices after confirmation ('deleteItem').
+- Dashboard & Filtering ('app/index.tsx'): Fixed top summary counts for Lost and Found items, filter chips ('All', 'Lost', 'Found'), and a slide-up modal for creating and editing notices.
 
-2. Start the app
+ Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- Framework & Navigation: React Native, Expo, Expo Router
+- Backend / Database: Firebase Cloud Firestore ('firebase' JS Web SDK)
+- UI & Icons: React Native core components, '@expo/vector-icons' ('Ionicons')
 
-In the output, you'll find options to open the app in a
+Project Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+text
+CampusLostAndFound/
+├── app/
+│   ├── _layout.tsx          # Root navigation layout (Expo Router)
+│   └── index.tsx            # Main UI screen (summary stats, filters, feed, modal)
+├── config/
+│   └── firebaseConfig.ts    # Firebase initialization and Firestore (`db`) export
+├── services/
+│   └── itemService.ts       # Firestore CRUD and real-time listener functions
+├── Output_Screens/          # App and Firestore output screenshots
+├── package.json
+└── app.json
